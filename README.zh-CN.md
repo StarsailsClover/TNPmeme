@@ -9,6 +9,8 @@ Vite + React 18 + WebGL2。几何、光栅化、合成、H.264 编码全部在�
 
 ![frame](docs/assets/frame-palsy.png)
 
+**在线演示：** <https://starsails.n0th1n3ssd0ma1n.top/TNPmeme/>
+
 ## 快速开始
 
 ```bash
@@ -57,6 +59,11 @@ npm run export         # 无头 Chromium -> out/trochlear_slide.mp4
 - 面板纵向只有约 0.55 texel 余量（虹膜 2 texel、眼窝 2 texel），眼动幅度过大就会被裁。
 - 只有一个角色、一套构图：这是梗图生成器，不是动画工具。
 - 把眼睛画在非标准位置的皮肤需要手动框选（自动检测会先抓到刘海）。
+
+## 来源
+
+从 [MCCamStudio](https://github.com/StarsailsClover/MCCamStudio) 拆出：同一套渲染器原本为
+Minecraft 动画工具开发，这里只保留梗图生成器与默认的 Dissociate 演示预设。
 
 ## 致谢
 

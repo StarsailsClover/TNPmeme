@@ -11,6 +11,8 @@ browser — no server, no ffmpeg.
 
 ![frame](docs/assets/frame-palsy.png)
 
+**Live demo:** <https://starsails.n0th1n3ssd0ma1n.top/TNPmeme/>
+
 ## Quick start
 
 ```bash
@@ -42,7 +44,7 @@ Everything is still editable: type a player name, drop a PNG, or drag the two re
    what actually moves.
 3. **Erase and re-composite** — the original iris is wiped from the texture, the iris becomes its own
    quad layer, so moving it never leaves a ghost behind.
-4. **Animate** — fazed 12 cm gaze track sampled at 30 fps, blink schedule with real 2×1 px lashes that
+4. **Animate** — a 12 s gaze track sampled at 30 fps, blink schedule with real 2×1 px lashes that
    slide down over the eye, and an idle pose (head tilt + arm sway) that never shifts the framing.
 5. **Composite and encode** — 1280×960, `VideoFrame(canvas)` → `VideoEncoder` → `mp4-muxer`
    (`avc1.640028` above 720p; Baseline dies past 1280×720).
@@ -64,6 +66,12 @@ Everything is still editable: type a player name, drop a PNG, or drag the two re
 - Only one character and one composition; this is a meme generator, not an animation tool.
 - Bot skins whose eyes are drawn outside the vanilla box need manual selection (auto-detect will pick
   the fringe instead).
+
+## Origin
+
+Extracted from [MCCamStudio](https://github.com/StarsailsClover/MCCamStudio), where the same renderer
+was developed for a Minecraft animation tool. This repo keeps only the meme generator, plus the
+default Dissociate demo preset.
 
 ## Credits
 
