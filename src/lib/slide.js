@@ -109,7 +109,13 @@ export function drawSlide(ctx, S) {
   const bb0 = charBBox(cam0);
   const bx = (bb0[2] - bb0[0]) * 0.03;
   const charMap = mapper(head, [bb0[0] - bx, bb0[1], bb0[2] + bx, bb0[3]], 800, 150, 468, 730, 'cover', head.head);
+  // cover 只按宽度贴合，纵向会溢出：必须裁到人物面板，否则小腿会画到幻灯片底边外
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(800, 150, 468, 730);
+  ctx.clip();
   charMap.draw(ctx);
+  ctx.restore();
 
   // ── 解剖图
   // ── 眼珠 / 肌肉：用户提供的 Minecraft 眼珠模型，逐帧驱动
