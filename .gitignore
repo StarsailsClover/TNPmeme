@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+out_*.png
+frames/
+rf/
+*.log
+.DS_Store
