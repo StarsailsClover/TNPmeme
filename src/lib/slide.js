@@ -105,7 +105,10 @@ export function drawSlide(ctx, S) {
   if (meshes.iris && meshes.iris.count && S.texIris) drawTexMesh(meshes.iris, head, S.texIris);
   // 取景框用「基准姿态」算，idle（低头/颤抖/摆臂）不改变人物在画面里的位置和大小
   const cam0 = charCamera({ roll: (p.roll * Math.PI / 180), pitch: (p.pitch * Math.PI / 180), yaw: p.yaw * Math.PI / 180 });
-  const charMap = mapper(head, charBBox(cam0), 800, 150, 468, 730, 'cover', head.head);
+  // 参考片里袖子距画框右缘约 2.6%；这里每边留 3%，否则基准姿态就贴边、摆臂时会被画框切掉
+  const bb0 = charBBox(cam0);
+  const bx = (bb0[2] - bb0[0]) * 0.03;
+  const charMap = mapper(head, [bb0[0] - bx, bb0[1], bb0[2] + bx, bb0[3]], 800, 150, 468, 730, 'cover', head.head);
   charMap.draw(ctx);
 
   // ── 解剖图
