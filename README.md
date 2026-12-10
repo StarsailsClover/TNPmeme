@@ -17,7 +17,7 @@ browser — no server, no ffmpeg.
 
 ```bash
 npm i
-npm run dev            # http://localhost:4173
+npm run dev            # http://localhost:5173
 npm run build          # static bundle in dist/
 npm run export         # headless Chromium -> out/trochlear_slide.mp4
 ```

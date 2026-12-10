@@ -15,7 +15,7 @@ Vite + React 18 + WebGL2。几何、光栅化、合成、H.264 编码全部在�
 
 ```bash
 npm i
-npm run dev            # http://localhost:4173
+npm run dev            # http://localhost:5173
 npm run build          # 产物在 dist/
 npm run export         # 无头 Chromium -> out/trochlear_slide.mp4
 ```
