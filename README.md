@@ -76,5 +76,5 @@ default Dissociate demo preset.
 ## Credits
 
 - Code and rendering: **StarsailsClover / OxygenAI Lab**.
-- Default demo skin: *Dissociate*, used with permission of its author for this demo.
+- Default demo skin: *Dissociate*.
 - Minecraft is a trademark of Mojang; this project ships no game assets.
