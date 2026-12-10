@@ -68,5 +68,5 @@ Minecraft 动画工具开发，这里只保留梗图生成器与默认的 Dissoc
 ## 致谢
 
 - 代码与渲染：**StarsailsClover / OxygenAI Lab**。
-- 默认演示皮肤：*Dissociate*，已获作者许可用于本演示。
+- 默认演示皮肤：*Dissociate*
 - Minecraft 是 Mojang 的商标；本仓库不附带任何游戏素材。
