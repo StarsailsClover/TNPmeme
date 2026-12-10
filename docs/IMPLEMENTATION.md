@@ -11,6 +11,7 @@ Companion to the README. Numbers below were measured on `dist/`, not estimated.
 | `src/lib/geom.js` | `MeshBuilder`: `box`, `tube`, `disc`, `quad`, `tri` |
 | `src/lib/character.js` | Part table (`PARTS`), inner cubes + inflated overlay shell, `makeCharacter(base, thick, only, forceHead)`, `charCamera`, `charBBox`, `pivotRot` |
 | `src/lib/eyeModel.js` + `eyeScene.js` | The 3D eyeball used in the top-left diagram, rendered to a transparent offscreen canvas |
+| `src/lib/eyepair.js` | `buildEyePair` — the two textured eye planes parented to the head |
 | `src/lib/skin.js` | `decodeSkin`, `autoDetect`, `sampleIris/Halves/Sclera/Lid`, `patchSkin`, `eraseIris`, `shiftIris` |
 | `src/lib/lid.js` | `eyesOf`, `lashStrip`, `lidQuads`, `irisOffsets`, `irisQuads` — lid/lash/iris geometry |
 | `src/lib/gaze.js` + `eyeTrack.js` | Shared gaze trajectory (375-frame reference track, 12.5 s loop) |

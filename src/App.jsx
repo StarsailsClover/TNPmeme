@@ -4,7 +4,7 @@ import { decodeSkin, autoDetect, patchSkin, eraseIris, shiftIris, sampleIris, sa
 import { uploadSkinTexture, updateSkinTexture, makeTexMesh, updateTexMesh, makeSolidTexture, setSolid, makeLashTexture, updateLashTexture, makeIrisTexture } from './lib/gl.js';
 import { autoLash, autoLid, lidQuads, irisQuads, irisOffsets, eyesOf, lashStrip } from './lib/lid.js';
 import { makeCharacter } from './lib/character.js';
-import { buildEyePair } from './lib/eyescene.js';
+import { buildEyePair } from './lib/eyepair.js';
 import { drawSlide, SLIDE, env, loupeLayout } from './lib/slide.js';
 import { blinkAt } from './lib/blink.js';
 import { gazeAt } from './lib/gaze.js';

@@ -11,6 +11,7 @@ README 的补充。下面的数字都是在 `dist/` 上量出来的，不是估�
 | `src/lib/geom.js` | `MeshBuilder`：`box`、`tube`、`disc`、`quad`、`tri` |
 | `src/lib/character.js` | 部件表、内核立方体 + 挤出外壳、`makeCharacter`、`charCamera`、`charBBox`、`pivotRot` |
 | `src/lib/eyeModel.js` + `eyeScene.js` | 左上解剖图里的 3D 眼球，画到透明离屏画布 |
+| `src/lib/eyepair.js` | `buildEyePair` —— 挂在头部下的两片贴图眼睛 |
 | `src/lib/skin.js` | `decodeSkin`、`autoDetect`、取样、`patchSkin`、`eraseIris`、`shiftIris` |
 | `src/lib/lid.js` | `eyesOf`、`lashStrip`、`lidQuads`、`irisOffsets`、`irisQuads` —— 眼皮/睫毛/虹膜几何 |
 | `src/lib/gaze.js` + `eyeTrack.js` | 共享视线轨迹（375 帧参考序列，12.5 秒循环） |
