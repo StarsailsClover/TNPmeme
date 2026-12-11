@@ -65,19 +65,19 @@ export function loupeLayout(face, box) {
   const half = Math.max(4, Math.floor(face.w / 2));
   const srcY = Math.max(8, face.y - 1);
   const srcH = Math.min(8 - (srcY - 8), face.h + 2);
-  const gap = 12;
+  const gap = 0;                                  // 左下正面放大图是一整块，中间不留分割缝
   const cell = (box.w - gap) / 2;
   const cellH = Math.min(box.h, cell * (srcH / half));
   const y = box.y + (box.h - cellH) / 2;
   return { half, srcY, srcH, gap, cell, cellH, x: box.x, y };
 }
 
-/* 面部纹理放大：左右两格各取 4 texel 宽，最近邻放大（和参考片一样是硬像素） */
+/* 面部纹理放大：整张脸一次画完，最近邻放大（和参考片一样是硬像素）。
+   以前分左右两格画，中间留 12px 缝；现在是一块连续的面板。 */
 export function drawFaceLoupe(ctx, canvas, L, face) {
   const prev = ctx.imageSmoothingEnabled;
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(canvas, face.x, L.srcY, L.half, L.srcH, L.x, L.y, L.cell, L.cellH);
-  ctx.drawImage(canvas, face.x + L.half, L.srcY, L.half, L.srcH, L.x + L.cell + L.gap, L.y, L.cell, L.cellH);
+  ctx.drawImage(canvas, face.x, L.srcY, face.w, L.srcH, L.x, L.y, L.cell * (face.w / L.half), L.cellH);
   ctx.imageSmoothingEnabled = prev;
 }
 
