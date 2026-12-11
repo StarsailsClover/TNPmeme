@@ -83,6 +83,18 @@ export default function App() {
     img.src = 'dissociate.png';
   }, [loadImage]);
 
+  /* Lastress：官方账号皮肤，眼位与 Dissociate 同构，但刘海是红色系，
+     autoDetect 的旧颜色判据会把整块刘海当虹膜；这里用结构检测的稳定结果写死演示预设。 */
+  const loadLastress = useCallback(() => {
+    const img = new Image();
+    img.onload = () => {
+      loadImage(img, 'Lastress');
+      setEyeRect({ x: 8, y: 13, w: 8, h: 2 });
+      setIrisRect({ x: 10, y: 13, w: 1, h: 2 });
+    };
+    img.src = 'lastress.png';
+  }, [loadImage]);
+
   useEffect(() => { loadDemo(); }, [loadDemo]);
 
   const fetchSkin = async () => {
@@ -293,6 +305,7 @@ export default function App() {
           </div>
           <div className="row" style={{ marginTop: 6 }}>
             <button onClick={loadDemo}>载入 Dissociate 示例</button>
+            <button onClick={loadLastress}>载入 Lastress 示例</button>
           </div>
           <input type="file" accept="image/png" style={{ fontSize: 11 }}
             onChange={(e) => {

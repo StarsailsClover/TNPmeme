@@ -15,7 +15,8 @@
     "build": "vite build",
     "preview": "vite preview --port 4173",
     "export": "node scripts/export.mjs",
-    "shots": "node scripts/shot.mjs"
+    "shots": "node scripts/shot.mjs",
+    "test:eye-detect": "node scripts/eye-detect-test.mjs"
   },
   "dependencies": {
     "mp4-muxer": "5.2.2",

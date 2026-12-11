@@ -28,7 +28,48 @@ export function isIrisPixel(r, g, bl, a) {
   return false;
 }
 
+const lumAt = (base, x, y) => {
+  const i = px(x, y);
+  return 0.2126 * base[i] + 0.7152 * base[i + 1] + 0.0722 * base[i + 2];
+};
+
+/* 经典 Steve 眼：一行亮眼白 + 内侧深色虹膜；没有独立睫毛线。 */
+function detectWhiteEyePatch(base) {
+  for (let y = 10; y <= 13; y++) {
+    const lw = lumAt(base, 9, y), rw = lumAt(base, 14, y);
+    if (!(lw > 190 && rw > 190)) continue;
+    const li = lumAt(base, 10, y), ri = lumAt(base, 13, y);
+    if (li < lw - 20 && ri < rw - 20) {
+      return { eye: { x: 8, y, w: 8, h: 1 }, iris: { x: 10, y, w: 1, h: 1 } };
+    }
+  }
+  return null;
+}
+
+/* 4-texel 眼窝的皮肤（Dissociate / Lastress 这类）：
+   睫毛是 y 行 x9/x10 + x13/x14 的两段暗色，下一行是眼白 + 内侧虹膜。
+   这类皮肤的刘海和虹膜同色系，单看颜色会把整张脸判成眼睛；用「睫毛线 + 下一行眼白」
+   的结构约束，比颜色阈值稳。 */
+function detectLashEyePatch(base) {
+  const dark = (x, y) => lumAt(base, x, y) < 120;
+  const light = (x, y) => lumAt(base, x, y) > 115;
+  for (let ly = 11; ly <= 13; ly++) {
+    if (!(dark(9, ly) && dark(10, ly) && dark(13, ly) && dark(14, ly))) continue;
+    if (dark(11, ly) && dark(12, ly)) continue;
+    const y = ly + 1;
+    const lw = lumAt(base, 9, y), rw = lumAt(base, 14, y);
+    const li = lumAt(base, 10, y), ri = lumAt(base, 13, y);
+    if (!(light(9, y) && light(14, y))) continue;
+    if (!(li < lw - 18 && ri < rw - 18)) continue;
+    if (dark(11, y) && dark(12, y)) continue;
+    return { eye: { x: 8, y, w: 8, h: 2 }, iris: { x: 10, y, w: 1, h: 2 } };
+  }
+  return null;
+}
+
 export function autoDetect(base) {
+  const patch = detectLashEyePatch(base) || detectWhiteEyePatch(base);
+  if (patch) return patch;
   let minX = 99, maxX = -1, minY = 99, maxY = -1;
   let ix0 = 99, ix1 = -1, iy0 = 99, iy1 = -1;
   for (let y = 8; y < 16; y++) for (let x = 8; x < 16; x++) {

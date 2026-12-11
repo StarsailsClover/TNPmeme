@@ -36,7 +36,8 @@ const b64=await pg.evaluate(async()=>{
   for(let i=0;i<buf.length;i+=CH) s+=String.fromCharCode.apply(null,buf.subarray(i,i+CH));
   return {b64:btoa(s), ms};
 });
-fs.mkdirSync('out',{recursive:true});
-fs.writeFileSync(process.env.OUT || 'out/trochlear_slide.mp4', Buffer.from(b64.b64,'base64'));
-console.log('mp4', (fs.statSync('out/trochlear_slide.mp4').size/1024).toFixed(0)+'KB', 'encode', (b64.ms/1000).toFixed(1)+'s');
+const out = process.env.OUT || 'out/trochlear_slide.mp4';
+fs.mkdirSync(path.dirname(out),{recursive:true});
+fs.writeFileSync(out, Buffer.from(b64.b64,'base64'));
+console.log('mp4', (fs.statSync(out).size/1024).toFixed(0)+'KB', 'encode', (b64.ms/1000).toFixed(1)+'s');
 await b.close(); server.close();

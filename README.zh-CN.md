@@ -34,6 +34,11 @@ npm run export         # 无头 Chromium -> out/trochlear_slide.mp4
 
 仍然可以改：输入玩家名、拖入 PNG，或在纹理图上直接拖两个框。
 
+页面里另有 **Lastress** 示例（`public/lastress.png`）。它的眼位与 Dissociate 同构，但红色刘海和
+虹膜同色系，旧的纯颜色检测会把整块刘海当成眼睛；现在 `autoDetect` 先找「睫毛线 + 下一行眼白」
+的结构，找不到才退回颜色检测，所以载入 Lastress 也会直接得到 `x=8, y=13, w=8, h=2` /
+`x=10, y=13, w=1, h=2`。
+
 ## 它到底做了什么
 
 1. **解码皮肤** —— 64×32 的旧版皮肤补齐到 64×64。
@@ -58,7 +63,8 @@ npm run export         # 无头 Chromium -> out/trochlear_slide.mp4
 
 - 面板纵向只有约 0.55 texel 余量（虹膜 2 texel、眼窝 2 texel），眼动幅度过大就会被裁。
 - 只有一个角色、一套构图：这是梗图生成器，不是动画工具。
-- 把眼睛画在非标准位置的皮肤需要手动框选（自动检测会先抓到刘海）。
+- 把眼睛画在完全非标准位置的皮肤仍可能需要手动框选；Lastress / Dissociate 这类 4-texel 眼窝
+  已由「睫毛线 + 下一行眼白」的结构检测覆盖。
 
 ## 来源
 
